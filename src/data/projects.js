@@ -169,6 +169,17 @@ const projects = [
   stack: 'Codeigniter MySQL',
   languages: 'PHP JavaScript HTML CSS',
 },
+{
+  id: 18,
+  title: 'Chinese Drama Streaming Website',
+  category: 'Web Application',
+  img: require('@/assets/images/mydracin.png'),
+  link: 'https://mydracin-film.vercel.app/',
+  description: 'A web-based streaming platform built with modern frontend technology that allows users to watch Chinese dramas online. It includes features such as responsive UI design, episode management, video player integration, search functionality, user authentication, and personalized watchlists.',
+  stack: 'Next.js',
+  languages: 'JavaScript Tailwind CSS',
+},
+
 
 
 ];
