@@ -179,6 +179,16 @@ const projects = [
   stack: 'Next.js',
   languages: 'JavaScript Tailwind CSS',
 },
+{
+  id: 19,
+  title: 'Hadith Search Website',
+  category: 'Web Application',
+  img: require('@/assets/images/hadith-search.png'), // ganti dengan path gambar sesuai
+  link: 'https://your-hadith-site.vercel.app/',
+  description: 'A web-based platform for searching and reading Hadiths online. Features include responsive design, Hadith list and detail pages, search by narrator or keyword, and easy navigation across collections.',
+  stack: 'Next.js',
+  languages: 'JavaScript Tailwind CSS',
+}
 
 
 
