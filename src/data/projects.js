@@ -206,7 +206,7 @@ const projects = [
   img: require('@/assets/images/mbg-web.png'), 
   link: '/', 
   description: 'A web-based administration system for managing the MBG Beneficiary Monitoring System. Built with Laravel 12 and Filament, it provides dashboards, beneficiary management, user and role management, reporting, data validation, and secure authentication.',
-  stack: 'Laravel 12',
+  stack: 'Laravel',
   languages: 'PHP Filament MySQL',
 },
 
