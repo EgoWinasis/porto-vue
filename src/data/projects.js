@@ -183,12 +183,32 @@ const projects = [
   id: 19,
   title: 'Hadith Search Website',
   category: 'Web Application',
-  img: require('@/assets/images/hadith-search.png'), // ganti dengan path gambar sesuai
+  img: require('@/assets/images/hadith-search.png'), 
   link: 'https://carihadits.vercel.app/',
   description: 'A web-based platform for searching and reading Hadiths online. Features include responsive design, Hadith list and detail pages, search by narrator or keyword, and easy navigation across collections.',
   stack: 'Next.js',
   languages: 'JavaScript Tailwind CSS',
-}
+},
+{
+  id: 20,
+  title: 'MBG Beneficiary Monitoring System (Mobile)',
+  category: 'Mobile Application',
+  img: require('@/assets/images/mbg-mobile.png'), 
+  link: '/', 
+  description: 'A Flutter-based mobile application for monitoring beneficiaries of the MBG program. Features include beneficiary data management, attendance and distribution monitoring, real-time status updates, authentication, and an intuitive user interface for field officers.',
+  stack: 'Flutter',
+  languages: 'Dart',
+},
+{
+  id: 21,
+  title: 'MBG Beneficiary Monitoring System (Admin)',
+  category: 'Web Application',
+  img: require('@/assets/images/mbg-web.png'), 
+  link: '/', 
+  description: 'A web-based administration system for managing the MBG Beneficiary Monitoring System. Built with Laravel 12 and Filament, it provides dashboards, beneficiary management, user and role management, reporting, data validation, and secure authentication.',
+  stack: 'Laravel 12',
+  languages: 'PHP Filament MySQL',
+},
 
 
 
