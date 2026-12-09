@@ -279,6 +279,49 @@ const projects = [{
     languages: 'Node.js Docker SQLite',
   },
 
+  {
+    id: 29,
+    title: 'Bhamada Cloud – Nextcloud',
+    category: 'Web Application',
+    img: require('@/assets/images/cloud.png'),
+    link: 'https://cloud.bhamada.ac.id',
+    description: 'A cloud storage and collaboration platform powered by Nextcloud, designed to support document management, file sharing, data synchronization, and seamless collaboration among users across Bhamada University.',
+    stack: 'Nextcloud',
+    languages: 'PHP JavaScript MySQL Docker',
+  },
+  {
+    id: 30,
+    title: 'Bhamada RADIUS Management – daloRADIUS',
+    category: 'Web Application',
+    img: require('@/assets/images/daloradius.png'),
+    link: '/',
+    description: 'A RADIUS management system powered by daloRADIUS, designed to simplify network authentication administration, user management, session monitoring, and FreeRADIUS authentication data management.',
+    stack: 'daloRADIUS FreeRADIUS',
+    languages: 'PHP MySQL FreeRADIUS',
+  },
+  {
+    id: 31,
+    title: 'Bhamada Project Management – OpenProject',
+    category: 'Web Application',
+    img: require('@/assets/images/openproject.png'),
+    link: '/',
+    description: 'A project management platform powered by OpenProject, designed to support project planning, task assignments, progress tracking, scheduling, and collaboration across the IT team.',
+    stack: 'OpenProject Docker',
+    languages: 'Ruby PostgreSQL Docker',
+  },
+  {
+    id: 32,
+    title: 'Satu Data Bhamada – Apache Superset',
+    category: 'Web Application',
+    img: require('@/assets/images/superset.png'),
+    link: '/',
+    description: 'A Business Intelligence platform powered by Apache Superset, designed to integrate and present institutional data through interactive dashboards, data visualizations, and analytical reports to support data-driven decision-making.',
+    stack: 'Apache Superset',
+    languages: 'Python SQL PostgreSQL Docker',
+  },
+
+
+
 
 ];
 
