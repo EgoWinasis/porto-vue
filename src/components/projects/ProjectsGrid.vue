@@ -3,10 +3,15 @@
 import feather from 'feather-icons';
 import ProjectsFilter from './ProjectsFilter.vue';
 import ProjectSingle from './ProjectSingle.vue';
+import ZoomableProjectImage from './ZoomableProjectImage.vue';
 import projects from '../../data/projects';
 
 export default {
-	components: { ProjectSingle, ProjectsFilter },
+	components: {
+		ProjectSingle,
+		ProjectsFilter,
+		ZoomableProjectImage,
+	},
 
 	data() {
 		return {
@@ -36,11 +41,10 @@ export default {
 
 			if (this.selectedCategory) {
 				result = result.filter((item) => {
-					const category =
-						item.category.charAt(0).toUpperCase() +
-						item.category.slice(1);
-
-					return category.includes(this.selectedCategory);
+					const category = item.category;
+					return category.toLowerCase().includes(
+						this.selectedCategory.toLowerCase()
+					);
 				});
 			}
 
@@ -60,6 +64,10 @@ export default {
 		openProject(project) {
 			this.selectedProject = project;
 			document.body.style.overflow = 'hidden';
+
+			this.$nextTick(() => {
+				feather.replace();
+			});
 		},
 
 		closeProject() {
@@ -68,7 +76,7 @@ export default {
 		},
 
 		handleKeydown(event) {
-			if (event.key === 'Escape') {
+			if (event.key === 'Escape' && this.selectedProject) {
 				this.closeProject();
 			}
 		},
@@ -179,7 +187,7 @@ export default {
 			<p class="text-sm mt-2">Try another search keyword or category.</p>
 		</div>
 
-		<!-- PROJECT DETAIL MODAL -->
+		<!-- PROJECT MODAL -->
 		<Teleport to="body">
 			<Transition name="modal">
 				<div
@@ -189,7 +197,7 @@ export default {
 				>
 					<div class="relative w-full max-w-5xl max-h-[95vh] overflow-y-auto bg-white dark:bg-ternary-dark rounded-2xl shadow-2xl">
 
-						<!-- Modal Header -->
+						<!-- Header -->
 						<div class="sticky top-0 z-30 flex items-center justify-between px-5 py-4 border-b border-gray-200 dark:border-secondary-dark bg-white dark:bg-ternary-dark">
 
 							<div>
@@ -208,25 +216,18 @@ export default {
 							>
 								<i data-feather="x"></i>
 							</button>
-
 						</div>
 
 						<!-- Image Preview -->
 						<div class="relative bg-gray-950 overflow-hidden h-[300px] sm:h-[500px] select-none">
 
-							<ZoomImage
-								v-if="false"
+							<ZoomableProjectImage
+								ref="projectZoom"
+								:key="selectedProject.id"
+								:src="selectedProject.img"
 							/>
 
-							<div class="absolute inset-0 flex items-center justify-center overflow-hidden"
-								@wheel.prevent="zoomWheel"
-							>
-								<ZoomableProjectImage
-									:key="selectedProject.id"
-									:src="selectedProject.img"
-								/>
-							</div>
-
+							<!-- Zoom Controls -->
 							<div class="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 bg-black/70 backdrop-blur-md p-2 rounded-xl">
 
 								<button
@@ -238,7 +239,7 @@ export default {
 								</button>
 
 								<span class="text-white text-xs px-2">
-									Zoom
+									{{ Math.round(($refs.projectZoom?.scale || 1) * 100) }}%
 								</span>
 
 								<button
@@ -258,14 +259,12 @@ export default {
 								</button>
 
 							</div>
-
 						</div>
 
 						<!-- Project Information -->
 						<div class="p-5 sm:p-7">
 
 							<div class="flex flex-wrap gap-2 mb-5">
-
 								<span class="px-3 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">
 									{{ selectedProject.category }}
 								</span>
@@ -273,7 +272,6 @@ export default {
 								<span class="px-3 py-1 text-xs font-semibold rounded-full bg-blue-100 text-blue-800">
 									{{ selectedProject.stack }}
 								</span>
-
 							</div>
 
 							<h3 class="text-xl font-bold text-gray-900 dark:text-white mb-3">
@@ -323,28 +321,14 @@ export default {
 	</section>
 </template>
 
-<script>
-// This section is intentionally empty.
-</script>
-
 <style scoped>
 .modal-enter-active,
 .modal-leave-active {
-	transition: all 0.25s ease;
+	transition: opacity 0.25s ease;
 }
 
 .modal-enter-from,
 .modal-leave-to {
 	opacity: 0;
-}
-
-.modal-enter-active > div,
-.modal-leave-active > div {
-	transition: transform 0.25s ease;
-}
-
-.modal-enter-from > div,
-.modal-leave-to > div {
-	transform: scale(0.95);
 }
 </style>
