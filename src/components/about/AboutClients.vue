@@ -23,7 +23,7 @@ export default {
 					id: 3,
 					title: 'PT BPR Nusamba Adiwerna',
 					img: require('@/assets/images/brands/nusamba.png'),
-				}
+				},
 				{
 					id: 4,
 					title: 'Universitas Bhamada Slawi',
