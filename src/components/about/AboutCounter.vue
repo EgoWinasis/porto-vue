@@ -1,99 +1,114 @@
+
 <script>
 import counter from 'vue3-autocounter';
+import projects from '../../data/projects';
+
 export default {
 	components: {
 		counter,
 	},
-	data: () => {
+
+	data() {
 		return {
-			experienceTitle: 'Years of experience',
+			experienceTitle: 'Years of Experience',
 			githubTitle: 'Stars on GitHub',
-			feedbackTitle: 'Positive feedback',
-			projectsTitle: 'Projects completed',
+			feedbackTitle: 'Positive Feedback',
+			projectsTitle: 'Projects Completed',
+			startYear: 2020,
+			feedback: 92,
 		};
+	},
+
+	computed: {
+		// Pengalaman dihitung sejak tahun 2020
+		experienceYears() {
+			return Math.max(
+				0,
+				new Date().getFullYear() - this.startYear
+			);
+		},
+
+		// Jumlah Stars mengikuti jumlah project
+		totalGithubStars() {
+			return projects.length;
+		},
+
+		// Jumlah project otomatis dari projects.js
+		totalProjects() {
+			return projects.length;
+		},
 	},
 };
 </script>
 
 <template>
 	<div class="mt-10 sm:mt-20 bg-primary-light dark:bg-ternary-dark shadow-sm">
-		<!-- About me counters -->
+
 		<div
-			class="font-general-regular container mx-auto py-20 block sm:flex sm:justify-between sm:items-center"
+			class="font-general-regular container mx-auto py-16 sm:py-20 px-5 grid grid-cols-2 lg:grid-cols-4 gap-10 text-center"
 		>
-			<!-- Years of experience counter -->
-			<div class="mb-20 sm:mb-0">
+
+			<!-- Years of Experience -->
+			<div>
 				<counter
-					ref="counter"
 					:startAmount="0"
-					:endAmount="5"
-					:duration="1"
+					:endAmount="experienceYears"
+					:duration="2"
 					:autoinit="true"
-					@finished="alert(`Counting finished!`)"
 					class="font-general-medium text-4xl font-bold text-secondary-dark dark:text-secondary-light mb-2"
-					aria-label="About Status Counter"
 				/>
-				<span
-					class="block text-md text-ternary-dark dark:text-ternary-light"
-				>
+
+				<span class="block text-sm sm:text-md text-ternary-dark dark:text-ternary-light">
 					{{ experienceTitle }}
 				</span>
 			</div>
 
-			<!-- GitHub stars counter -->
-			<div class="mb-20 sm:mb-0">
+			<!-- GitHub Stars -->
+			<div>
 				<counter
-					ref="counter"
 					:startAmount="0"
-					:endAmount="33"
-					:duration="1"
-					
+					:endAmount="totalGithubStars"
+					:duration="2"
 					:autoinit="true"
-					@finished="alert(`Counting finished!`)"
 					class="font-general-medium text-4xl font-bold text-secondary-dark dark:text-secondary-light mb-2"
 				/>
-				<span
-					class="block text-md text-ternary-dark dark:text-ternary-light"
-					>{{ githubTitle }}</span
-				>
+
+				<span class="block text-sm sm:text-md text-ternary-dark dark:text-ternary-light">
+					{{ githubTitle }}
+				</span>
 			</div>
 
-			<!-- Positive feedback counter -->
-			<div class="mb-20 sm:mb-0">
+			<!-- Positive Feedback -->
+			<div>
 				<counter
-					ref="counter"
 					:startAmount="0"
-					:endAmount="92"
-					:duration="1"
+					:endAmount="feedback"
+					:duration="2"
 					suffix="%"
 					:autoinit="true"
-					@finished="alert(`Counting finished!`)"
 					class="font-general-medium text-4xl font-bold text-secondary-dark dark:text-secondary-light mb-2"
 				/>
-				<span
-					class="block text-md text-ternary-dark dark:text-ternary-light"
-				>
+
+				<span class="block text-sm sm:text-md text-ternary-dark dark:text-ternary-light">
 					{{ feedbackTitle }}
 				</span>
 			</div>
 
-			<!-- Projects completed counter -->
-			<div class="mb-20 sm:mb-0">
+			<!-- Projects Completed -->
+			<div>
 				<counter
-					ref="counter"
 					:startAmount="0"
-					:endAmount="15"
-					:duration="1"
+					:endAmount="totalProjects"
+					:duration="2"
 					:autoinit="true"
-					@finished="alert(`Counting finished!`)"
 					class="font-general-medium text-4xl font-bold text-secondary-dark dark:text-secondary-light mb-2"
 				/>
-				<span
-					class="block text-md text-ternary-dark dark:text-ternary-light"
-				>
+
+				<span class="block text-sm sm:text-md text-ternary-dark dark:text-ternary-light">
 					{{ projectsTitle }}
 				</span>
 			</div>
+
 		</div>
 	</div>
 </template>

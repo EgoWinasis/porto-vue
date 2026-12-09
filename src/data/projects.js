@@ -319,6 +319,17 @@ const projects = [{
     stack: 'Apache Superset',
     languages: 'Python SQL PostgreSQL Docker',
   },
+  {
+    id: 33,
+    title: 'Bhamada Container Management – Portainer',
+    category: 'Infrastructure & DevOps',
+    img: require('@/assets/images/portainer.png'),
+    link: '/',
+    description: 'A container management platform powered by Portainer, designed to simplify Docker infrastructure administration, container deployment, stack management, network configuration, volume management, and monitoring across Bhamada servers.',
+    stack: 'Portainer Docker',
+    languages: 'Docker Docker Compose YAML Linux',
+  },
+
 
 
 
