@@ -1,89 +1,83 @@
+
 <script>
 export default {
-  props: ['project'],
+	props: {
+		project: {
+			type: Object,
+			required: true,
+		},
+	},
+
+	emits: ['view-full'],
+
+	methods: {
+		viewFull() {
+			this.$emit('view-full', this.project);
+		},
+	},
 };
 </script>
 
 <template>
-  <a
-    :href="project.link"
-    target="_blank"
-    class="rounded-xl shadow-lg hover:shadow-xl cursor-pointer mb-10 sm:mb-0 bg-secondary-light dark:bg-ternary-dark"
-    aria-label="Single Project"
-  >
-    <div>
-      <img
-        :src="project.img"
-        :alt="project.title"
-        class="rounded-t-xl border-none"
-      />
-    </div>
-    <div class="text-center px-4 py-6">
-      <p
-        class="font-general-semibold text-xl text-ternary-dark dark:text-ternary-light font-semibold mb-2"
-      >
-        {{ project.title }}
-      </p>
-      <span
-        class="font-general-medium text-lg text-ternary-dark dark:text-ternary-light"
-      >
-        {{ project.category }}
-      </span>
+	<div class="group rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 bg-white dark:bg-ternary-dark border border-gray-100 dark:border-secondary-dark">
 
-      <!-- Project Details -->
-      <div class="mt-4">
-        <!-- Project Description -->
-        <div class="mb-4">
-          
-          <p class="text-ternary-dark dark:text-ternary-light">
-            {{ project.description }}
-          </p>
-        </div>
+		<!-- Image -->
+		<div class="relative overflow-hidden h-56 bg-gray-100 dark:bg-gray-800">
 
-      
-        <div
-          class="bubble-container mb-4"
-          style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;"
-        >
-          <!-- Loop through stack and create a bubble for each word -->
-          <span
-            v-for="(stack, index) in project.stack.split(' ')"  
-            :key="index"
-            style="
-              background-color: #007bff;
-              color: #fff;
-              padding: 8px;
-              border-radius: 20px;
-              font-size: 11px;
-              font-weight: 500;
-              transition: background-color 0.3s ease;
-            "
-            @mouseover="(event) => event.target.style.backgroundColor = '#0056b3'"
-            @mouseleave="(event) => event.target.style.backgroundColor = '#007bff'"
-          >
-            {{ stack }}
-          </span>
-        
-          <!-- Loop through languages and create a bubble for each word -->
-          <span
-            v-for="(language, index) in project.languages.split(' ')" 
-            :key="index"
-            style="
-              background-color: #007bff;
-              color: #fff;
-              padding: 8px ;
-              border-radius: 20px;
-              font-size: 11px;
-              font-weight: 500;
-              transition: background-color 0.3s ease;
-            "
-            @mouseover="(event) => event.target.style.backgroundColor = '#0056b3'"
-            @mouseleave="(event) => event.target.style.backgroundColor = '#007bff'"
-          >
-            {{ language }}
-          </span>
-        </div>
-      </div>
-    </div>
-  </a>
+			<img
+				:src="project.img"
+				:alt="project.title"
+				class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+			/>
+
+			<div class="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-all duration-300 flex items-center justify-center">
+
+				<button
+					@click="viewFull"
+					class="opacity-0 group-hover:opacity-100 translate-y-3 group-hover:translate-y-0 transition-all duration-300 bg-white text-gray-900 px-5 py-3 rounded-lg text-sm font-semibold shadow-lg hover:bg-green-600 hover:text-white"
+				>
+					<svg xmlns="http://www.w3.org/2000/svg" class="inline w-4 h-4 mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+						<path d="M15 3h6v6"/>
+						<path d="M9 21H3v-6"/>
+						<path d="M21 3l-7 7"/>
+						<path d="M3 21l7-7"/>
+					</svg>
+					View Full
+				</button>
+
+			</div>
+
+		</div>
+
+		<!-- Content -->
+		<div class="p-5">
+
+			<div class="flex items-center justify-between mb-3">
+				<span class="text-xs font-semibold text-green-700 dark:text-green-400 uppercase tracking-wider">
+					{{ project.category }}
+				</span>
+
+				<span class="text-xs text-gray-400">
+					{{ project.stack }}
+				</span>
+			</div>
+
+			<h3 class="text-lg font-bold text-gray-900 dark:text-white mb-3">
+				{{ project.title }}
+			</h3>
+
+			<p class="text-sm text-gray-600 dark:text-gray-300 leading-6 line-clamp-3">
+				{{ project.description }}
+			</p>
+
+			<button
+				@click="viewFull"
+				class="mt-5 w-full py-2.5 rounded-lg border border-green-700 text-green-700 dark:text-green-400 dark:border-green-500 text-sm font-semibold hover:bg-green-700 hover:text-white transition-colors"
+			>
+				View Full Details
+			</button>
+
+		</div>
+
+	</div>
 </template>
