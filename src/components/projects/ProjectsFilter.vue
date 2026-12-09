@@ -1,4 +1,7 @@
+
 <script>
+import projects from '../../data/projects';
+
 export default {
 	props: {
 		select: {
@@ -16,6 +19,18 @@ export default {
 			],
 		},
 	},
+
+	emits: ['filter'],
+
+	computed: {
+		categories() {
+			return [...new Set(
+				projects
+					.map(item => item.category)
+					.filter(Boolean)
+			)];
+		},
+	},
 };
 </script>
 
@@ -27,7 +42,7 @@ export default {
 		class="font-general-medium
 				px-4
 				py-2
-				border-1 border-gray-200
+				border border-gray-200
 				dark:border-secondary-dark
 				rounded-lg
 				text-sm
@@ -38,9 +53,12 @@ export default {
 				dark:text-ternary-light
 			"
 	>
-		<option value class="text-sm sm:text-md">All Projects</option>
+		<option value class="text-sm sm:text-md">
+			All Projects
+		</option>
+
 		<option
-			v-for="option in selectOptions"
+			v-for="option in categories"
 			:key="option"
 			:value="option"
 			class="sm:text-md"

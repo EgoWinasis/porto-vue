@@ -231,7 +231,7 @@ const projects = [{
   {
     id: 24,
     title: 'Bhamada Single Sign-On (SSO)',
-    category: 'Authentication System',
+    category: 'Web Application',
     img: require('@/assets/images/sso.png'),
     link: '/',
     description: 'A centralized authentication and identity management platform built with Keycloak, providing secure single sign-on (SSO), user authentication, role-based access control, and seamless access to multiple institutional applications.',
@@ -261,7 +261,7 @@ const projects = [{
   {
     id: 27,
     title: 'Bhamada Infrastructure Monitoring',
-    category: 'Monitoring System',
+    category: 'Web Application',
     img: require('@/assets/images/grafana.png'),
     link: '/',
     description: 'An infrastructure monitoring platform using Grafana and Prometheus to monitor server resources, system performance, network metrics, service availability, and operational status through real-time dashboards and alerts.',
@@ -271,7 +271,7 @@ const projects = [{
   {
     id: 28,
     title: 'Bhamada Service Monitoring',
-    category: 'Monitoring System',
+    category: 'Web Application',
     img: require('@/assets/images/uptimekuma.png'),
     link: '/',
     description: 'A self-hosted service monitoring platform using Uptime Kuma to monitor the availability and uptime of institutional websites, servers, APIs, and network services, with real-time status tracking, monitoring history, and notification alerts.',
