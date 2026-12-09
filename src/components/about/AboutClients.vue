@@ -24,6 +24,11 @@ export default {
 					title: 'PT BPR Nusamba Adiwerna',
 					img: require('@/assets/images/brands/nusamba.png'),
 				}
+				{
+					id: 4,
+					title: 'Universitas Bhamada Slawi',
+					img: require('@/assets/images/brands/bhamada.jpg'),
+				}
 			],
 		};
 	},
