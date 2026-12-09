@@ -268,6 +268,16 @@ const projects = [{
     stack: 'Grafana & Prometheus',
     languages: 'PromQL YAML Docker Linux',
   },
+  {
+    id: 28,
+    title: 'Bhamada Service Monitoring',
+    category: 'Monitoring System',
+    img: require('@/assets/images/uptimekuma.png'),
+    link: '/',
+    description: 'A self-hosted service monitoring platform using Uptime Kuma to monitor the availability and uptime of institutional websites, servers, APIs, and network services, with real-time status tracking, monitoring history, and notification alerts.',
+    stack: 'Uptime Kuma',
+    languages: 'Node.js Docker SQLite',
+  },
 
 
 ];
